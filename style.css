@@ -32,7 +32,7 @@
 }
 :root {
   --ink: #012a23;
-  --cyan: #c12589;
+  --cyan: #afed25;
   --accent: var(--ink);
   --line: #012a2333;
   --paper: #f9efdb;
@@ -40,7 +40,7 @@
   scroll-padding-top: 84px;
 }
 body {
-  background: var(--paper);
+  background: var(--ink);
   color: var(--ink);
   font:
     16px "Poppins",
@@ -132,7 +132,7 @@ b,
 }
 .cta {
   background: var(--cyan);
-  color: var(--paper);
+  color: var(--ink);
   padding: 0 23px;
   height: 52px;
   border-radius: 5px;
@@ -332,9 +332,8 @@ figure button {
   background: var(--ink);
   color: white;
   --line: #ffffff44;
-  /* lighter magenta: brand #c12589 is only 2.6:1 on deep teal, too faint for text */
-  --accent: #e46bb5;
-  --cyan: #e46bb5;
+  --accent: #afed25;
+  --cyan: #afed25;
 }
 .dark p {
   color: #f9efdb;
@@ -350,7 +349,7 @@ figure button {
   top: 125px;
 }
 progress {
-  accent-color: #c12589;
+  accent-color: #afed25;
   width: 70%;
   height: 6px;
   vertical-align: middle;
@@ -662,7 +661,7 @@ p {
   display: block;
   width: 100%;
   height: clamp(200px, 33vh, 380px);
-  background: radial-gradient(ellipse, #c125892b, transparent 69%);
+  background: radial-gradient(ellipse, #afed252b, transparent 69%);
 }
 .world > * {
   display: block;
@@ -691,9 +690,9 @@ p {
 }
 .picker button:hover,
 .picker [aria-pressed="true"] {
-  border-color: #c12589;
-  color: #c12589;
-  background: #c1258912;
+  border-color: #afed25;
+  color: #afed25;
+  background: #afed2512;
 }
 .stage.row {
   padding: 38px 18px 38px 32px;
@@ -704,7 +703,7 @@ p {
   top: 50px;
 }
 .stage[aria-pressed="true"] {
-  background: linear-gradient(90deg, #c1258912, transparent);
+  background: linear-gradient(90deg, #afed2512, transparent);
 }
 .stage p {
   margin-top: 16px;
@@ -790,12 +789,12 @@ footer button:hover {
 }
 .heroShell + section,
 .method + section {
-  background: white;
-  box-shadow: 0 0 0 100vmax white;
+  background: var(--ink);
+  box-shadow: 0 0 0 100vmax var(--ink);
   clip-path: inset(0 -100vmax);
 }
 .row:is(:hover, [aria-pressed="true"]):is(button) {
-  background: linear-gradient(90deg, #c1258944, transparent);
+  background: linear-gradient(90deg, #afed2544, transparent);
 }
 .row[aria-pressed="true"] b,
 .tabs button:hover,
@@ -842,11 +841,11 @@ dialog {
   filter: url(#editorial);
 }
 .method {
-  background: white;
+  background: var(--ink);
 }
 @media (min-width: 881px) {
   .method {
-    background: linear-gradient(to right, var(--ink) 0 46%, white 46%);
+    background: var(--ink);
   }
 }
 @media (max-width: 880px) {
@@ -1054,12 +1053,12 @@ dialog.pageMenu {
   margin: 0;
   padding: 0;
   border: none;
-  background: var(--cyan);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   overscroll-behavior: contain;
 }
 .pageMenu::backdrop {
-  background: var(--cyan);
+  background: var(--ink);
 }
 html:has(.pageMenu[open]) {
   overflow: hidden;
@@ -1087,11 +1086,12 @@ html:has(.pageMenu[open]) {
     600 clamp(24px, min(7.7vw, 8.4dvh), 118px)/1.2 "Poppins",
     sans-serif;
   letter-spacing: -0.045em;
-  color: var(--ink);
+  color: var(--paper);
   text-decoration: none;
 }
 .pageMenu nav a:hover,
 .pageMenu nav a:focus-visible {
+  color: var(--cyan);
   transform: scale(1.025);
   text-decoration: underline;
   text-decoration-thickness: 0.05em;
@@ -1163,7 +1163,7 @@ html:has(.pageMenu[open]) {
   }
 }
 .pageMenu .menuToggle {
-  color: var(--ink);
+  color: var(--paper);
 }
 .siteHeader > .menuToggle svg {
   filter: drop-shadow(0 1px 1px #012a2355);
@@ -1197,17 +1197,17 @@ html:has(.pageMenu[open]) {
   background:
     radial-gradient(
       ellipse 36% 47% at 31% 15%,
-      #c125897d,
-      #c1258943 51%,
+      #2e7a687d,
+      #2e7a6843 51%,
       transparent 100%
     ),
-    radial-gradient(ellipse 27% 36% at 76% 21%, #c1258938, transparent);
+    radial-gradient(ellipse 27% 36% at 76% 21%, #2e7a6838, transparent);
   animation: driftLight 24s ease-in-out infinite alternate;
 }
 .heroShell::after {
   background: radial-gradient(
     ellipse 33% 30% at 56% 41%,
-    #c1258938,
+    #2e7a6838,
     transparent 99%
   );
   animation: softLight 17s ease-in-out infinite alternate;
@@ -1314,7 +1314,7 @@ html:has(.pageMenu[open]) {
   position: absolute;
   bottom: 0;
   right: 0;
-  background: white;
+  background: var(--ink);
   padding: 13px 14px 0 20px;
   border-radius: 34px 0 0;
 }
@@ -1325,7 +1325,7 @@ html:has(.pageMenu[open]) {
   width: 28px;
   height: 28px;
   border-radius: 0 0 28px;
-  box-shadow: 10px 10px 0 9px white;
+  box-shadow: 10px 10px 0 9px var(--ink);
 }
 .exploreNotch:before {
   right: 100%;
@@ -1339,7 +1339,7 @@ html:has(.pageMenu[open]) {
   position: relative;
   z-index: 1;
   gap: 12px;
-  color: var(--ink);
+  color: var(--paper);
   font-size: 13px;
   font-weight: 500;
   border: 1px solid var(--line);
@@ -1348,6 +1348,7 @@ html:has(.pageMenu[open]) {
 }
 .exploreNotch a:hover {
   background: var(--cyan);
+  color: var(--ink);
 }
 #challenges {
   scroll-margin-top: -84px;
@@ -1421,13 +1422,7 @@ html:has(.pageMenu[open]) {
   }
 }
 .siteHeader > .menuToggle {
-  color: #000;
-}
-.siteHeader > .menuToggle[data-hero="true"] {
   color: var(--cyan);
-}
-.siteHeader > .menuToggle[data-hero="false"] svg {
-  filter: drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white);
 }
 .stepScene {
   display: contents;
@@ -1529,9 +1524,13 @@ html:has(.pageMenu[open]) {
   justify-self: center;
   width: min(100%, 310px);
   min-height: 120px;
-  mix-blend-mode: multiply;
+  isolation: isolate;
+  background: var(--paper);
+  padding: 16px 24px;
+  border-radius: 12px;
 }
 .studyLogo img {
+  mix-blend-mode: multiply;
   display: block;
   width: 100%;
   max-width: 100%;
@@ -1603,7 +1602,7 @@ html:has(.pageMenu[open]) {
   justify-content: center;
   gap: 12px;
   padding: 34px 12px;
-  background: var(--paper);
+  background: var(--ink);
   font-size: 18px;
   font-weight: 500;
 }

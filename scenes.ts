@@ -1,5 +1,5 @@
 import * as G from "three";
-const cyan = 0xc12589,
+const cyan = 0xafed25,
   dark = 0x012a23,
   white = 0xf9efdb,
   highlight = 0xffffff;
@@ -15,7 +15,7 @@ export function model(i: number) {
       new G.LineSegments(
         new G.EdgesGeometry(geometry, 25),
         new G.LineBasicMaterial({
-          color: 0xc12589,
+          color: 0xafed25,
           transparent: true,
           opacity: 0.45,
         }),
@@ -213,7 +213,7 @@ export async function mount(el: HTMLElement) {
     camera = new G.OrthographicCamera(-5, 5, 3, -3, 0.1, 100);
   const sun = new G.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-4, 8, 5);
-  scene.add(sun, new G.HemisphereLight(0xffffff, 0xc12589, 1.85));
+  scene.add(sun, new G.HemisphereLight(0xffffff, 0xafed25, 1.85));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let obj,
     frame = 0,

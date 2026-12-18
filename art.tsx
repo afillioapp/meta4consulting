@@ -106,12 +106,12 @@ export function Diagram({ mode }) {
         <linearGradient id={id + "glass"} x2="1" y2="1">
           <stop stopColor="#fff" />
           <stop offset=".55" stopColor="#f9efdb" />
-          <stop offset="1" stopColor="#c12589" stopOpacity=".65" />
+          <stop offset="1" stopColor="#afed25" stopOpacity=".65" />
         </linearGradient>
         <linearGradient id={id + "edge"}>
-          <stop stopColor="#c12589" />
+          <stop stopColor="#afed25" />
           <stop offset=".49" stopColor="#fff" />
-          <stop offset=".51" stopColor="#c12589" />
+          <stop offset=".51" stopColor="#afed25" />
           <stop offset="1" stopColor="#012a23" />
         </linearGradient>
         <path
@@ -130,7 +130,7 @@ export function Diagram({ mode }) {
           <use
             href={"#" + id + "tile"}
             fill="none"
-            stroke="#c12589"
+            stroke="#afed25"
             opacity=".55"
             strokeWidth=".8"
           />
@@ -142,7 +142,7 @@ export function Diagram({ mode }) {
           .join(" ");
         return (
           <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d={d} stroke="#c12589" opacity=".24" strokeWidth="5" />
+            <path d={d} stroke="#afed25" opacity=".24" strokeWidth="5" />
             <path
               d={d}
               stroke="#012a23"
@@ -152,7 +152,7 @@ export function Diagram({ mode }) {
             />
             <path
               d={d}
-              stroke="#c12589"
+              stroke="#afed25"
               strokeWidth="2.8"
               pathLength="100"
               className="signal"
@@ -177,14 +177,14 @@ export function Diagram({ mode }) {
             >
               <path
                 d="M-28 -9V-5L0 10L28 -5V-9Z"
-                fill="#c12589"
+                fill="#afed25"
                 opacity=".82"
               />
               <use
                 href={"#" + id + "tile"}
                 y="-9"
-                fill={active ? "#c12589" : `url(#${id}glass)`}
-                stroke={active ? "#012a23" : "#c12589"}
+                fill={active ? "#afed25" : `url(#${id}glass)`}
+                stroke={active ? "#012a23" : "#afed25"}
                 strokeWidth=".9"
               />
               <path
@@ -197,7 +197,7 @@ export function Diagram({ mode }) {
                 fill="none"
               />
               {active && (
-                <g fill="none" stroke="#c12589">
+                <g fill="none" stroke="#afed25">
                   <ellipse cy="-9" rx="34" ry="20" opacity=".6" />
                   <ellipse
                     cy="-9"

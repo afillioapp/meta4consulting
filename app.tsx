@@ -313,7 +313,7 @@ function HeroDust() {
                 cy={y.toFixed(1)}
                 r={radius.toFixed(2)}
                 fill={
-                  i % 4 === 0 ? "#f9efdb" : i % 3 === 0 ? "#c12589" : "#fff"
+                  i % 4 === 0 ? "#f9efdb" : i % 3 === 0 ? "#afed25" : "#fff"
                 }
                 opacity={(
                   (0.19 + random() * 0.32) *
@@ -661,7 +661,7 @@ function App({ route = "/" }) {
   return (
     <>
       <Navigation route={route} />
-      <main className={route === "/" ? "home" : "dedicated"}>
+      <main className={(route === "/" ? "home" : "dedicated") + " dark"}>
         <svg
           width="0"
           height="0"
@@ -671,9 +671,9 @@ function App({ route = "/" }) {
           <filter id="editorial" colorInterpolationFilters="sRGB">
             <feColorMatrix type="saturate" values="0" />
             <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.0039 0.7569 0.9765" />
-              <feFuncG type="table" tableValues="0.1647 0.1451 0.9373" />
-              <feFuncB type="table" tableValues="0.1373 0.5373 0.8588" />
+              <feFuncR type="table" tableValues="0.0039 0.9765" />
+              <feFuncG type="table" tableValues="0.1647 0.9373" />
+              <feFuncB type="table" tableValues="0.1373 0.8588" />
             </feComponentTransfer>
           </filter>
         </svg>
