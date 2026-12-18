@@ -105,14 +105,14 @@ export function Diagram({ mode }) {
       <defs>
         <linearGradient id={id + "glass"} x2="1" y2="1">
           <stop stopColor="#fff" />
-          <stop offset=".55" stopColor="#f7f8f4" />
-          <stop offset="1" stopColor="#7acdc7" stopOpacity=".65" />
+          <stop offset=".55" stopColor="#f9efdb" />
+          <stop offset="1" stopColor="#c12589" stopOpacity=".65" />
         </linearGradient>
         <linearGradient id={id + "edge"}>
-          <stop stopColor="#7acdc7" />
+          <stop stopColor="#c12589" />
           <stop offset=".49" stopColor="#fff" />
-          <stop offset=".51" stopColor="#7acdc7" />
-          <stop offset="1" stopColor="#171a21" />
+          <stop offset=".51" stopColor="#c12589" />
+          <stop offset="1" stopColor="#012a23" />
         </linearGradient>
         <path
           id={id + "tile"}
@@ -123,14 +123,14 @@ export function Diagram({ mode }) {
         <g key={i} transform={`translate(${x} ${y + 13})`}>
           <use
             href={"#" + id + "tile"}
-            fill="#171a21"
+            fill="#012a23"
             opacity=".18"
             style={{ filter: "blur(4px)" }}
           />
           <use
             href={"#" + id + "tile"}
             fill="none"
-            stroke="#7acdc7"
+            stroke="#c12589"
             opacity=".55"
             strokeWidth=".8"
           />
@@ -142,17 +142,17 @@ export function Diagram({ mode }) {
           .join(" ");
         return (
           <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d={d} stroke="#7acdc7" opacity=".24" strokeWidth="5" />
+            <path d={d} stroke="#c12589" opacity=".24" strokeWidth="5" />
             <path
               d={d}
-              stroke="#171a21"
+              stroke="#012a23"
               strokeWidth="1.15"
               pathLength="1"
               className="line"
             />
             <path
               d={d}
-              stroke="#7acdc7"
+              stroke="#c12589"
               strokeWidth="2.8"
               pathLength="100"
               className="signal"
@@ -167,37 +167,37 @@ export function Diagram({ mode }) {
             <path
               d="M-28 0V6L0 21L28 6V0Z"
               fill={`url(#${id}edge)`}
-              stroke="#171a21"
+              stroke="#012a23"
               strokeWidth=".6"
             />
-            <use href={"#" + id + "tile"} fill="#171a21" stroke="#171a21" />
+            <use href={"#" + id + "tile"} fill="#012a23" stroke="#012a23" />
             <g
               className="floatTile"
               style={{ animationDelay: i * 0.055 + "s" }}
             >
               <path
                 d="M-28 -9V-5L0 10L28 -5V-9Z"
-                fill="#7acdc7"
+                fill="#c12589"
                 opacity=".82"
               />
               <use
                 href={"#" + id + "tile"}
                 y="-9"
-                fill={active ? "#7acdc7" : `url(#${id}glass)`}
-                stroke={active ? "#171a21" : "#7acdc7"}
+                fill={active ? "#c12589" : `url(#${id}glass)`}
+                stroke={active ? "#012a23" : "#c12589"}
                 strokeWidth=".9"
               />
               <path
                 d={active ? "M-8 0L-2 6L9 -6" : icons[i % 4]}
                 transform="translate(0 -9) matrix(.86 .47 -.86 .47 0 0)"
-                stroke="#171a21"
+                stroke="#012a23"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 fill="none"
               />
               {active && (
-                <g fill="none" stroke="#7acdc7">
+                <g fill="none" stroke="#c12589">
                   <ellipse cy="-9" rx="34" ry="20" opacity=".6" />
                   <ellipse
                     cy="-9"
