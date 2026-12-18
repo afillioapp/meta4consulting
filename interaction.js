@@ -105,7 +105,7 @@ for (const top of [620, -50, 620]) {
   assert.equal(toggle.dataset.hero, String(top > 0));
 }
 const buttons = doc.querySelectorAll(".studyList button");
-assert.equal(buttons.length, 4);
+assert.equal(buttons.length, 5);
 for (const button of buttons) {
   button.click();
   await wait();
@@ -124,6 +124,7 @@ for (const button of buttons) {
   );
   const url = logo.closest("a").href;
   assert.equal(url, active[0].querySelector(".studyLinks a").href);
+  if (!url.endsWith(".pdf")) continue; // case without a PDF links to the client site
   const pdf = await worker.fetch(new Request(url), {});
   assert.equal(pdf.headers.get("content-type"), "application/pdf");
   assert.deepEqual(
@@ -157,7 +158,7 @@ for (const [route, title] of Object.entries(routes)) {
   assert.equal(pageDoc.querySelectorAll("main h1").length, 1);
   assert.equal(
     pageDoc.querySelectorAll("main section").length,
-    route === "/" ? 7 : 1,
+    route === "/" ? 9 : route === "/in-practice" ? 3 : 1,
   );
   assert.equal(
     pageDoc.querySelector('nav [aria-current="page"]')?.textContent,
@@ -169,6 +170,20 @@ for (const [route, title] of Object.entries(routes)) {
   );
   window.close();
 }
+const practice = new JSDOM(
+  await (
+    await worker.fetch(new Request("https://example.org/in-practice"), {})
+  ).text(),
+).window.document;
+assert.equal(practice.querySelectorAll("#innovation .row").length, 3);
+assert.deepEqual(
+  Array.from(
+    practice.querySelectorAll(".ecosystem > div"),
+    (d) => d.textContent,
+  ),
+  ["Zoho", "QuickBooks", "AWS", "OpenAI", "Slack", "Jira"],
+);
+assert.equal(practice.querySelectorAll(".ecosystem svg path").length, 6);
 console.log("Verified all seven routes and their navigation links.");
 const sample = new JSDOM(page, {
   url: "https://example.org/?preview=partners",
