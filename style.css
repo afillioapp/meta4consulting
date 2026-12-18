@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Inter";
+  font-display: swap;
+  font-weight: 600;
+  src: url("./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2")
+    format("woff2");
+}
+@font-face {
   font-family: "Poppins";
   font-display: swap;
   font-weight: 400;
@@ -24,11 +31,11 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #171a21;
-  --cyan: #7acdc7;
+  --ink: #012a23;
+  --cyan: #c12589;
   --accent: var(--ink);
-  --line: #171a2133;
-  --paper: #f7f8f4;
+  --line: #012a2333;
+  --paper: #f9efdb;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
 }
@@ -51,7 +58,7 @@ button {
   font: inherit;
 }
 :focus-visible {
-  outline: 3px solid #171a21;
+  outline: 3px solid #012a23;
   outline-offset: 5px;
 }
 a:hover,
@@ -69,7 +76,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 8;
-  background: #f7f8f4f7;
+  background: #f9efdbf7;
   border-bottom: 1px solid var(--line);
 }
 header > div,
@@ -97,12 +104,23 @@ nav {
   gap: 42px;
 }
 .logo {
+  font-family: "Inter", sans-serif;
   font-size: 30px;
   font-weight: 600;
-  letter-spacing: -1.6px;
-  gap: 9px;
+  letter-spacing: -0.04em;
+  gap: 0.3em;
+  color: inherit;
+  text-decoration: none;
 }
-.logo svg,
+.logo svg {
+  height: 0.8em;
+  width: auto;
+}
+.logo.heroLogo {
+  font-size: clamp(34px, 4vw, 52px);
+  margin-bottom: 28px;
+  width: fit-content;
+}
 em,
 small,
 b,
@@ -114,7 +132,7 @@ b,
 }
 .cta {
   background: var(--cyan);
-  color: var(--ink);
+  color: var(--paper);
   padding: 0 23px;
   height: 52px;
   border-radius: 5px;
@@ -189,7 +207,7 @@ h3 {
   font-size: 42px;
 }
 p {
-  color: #171a21cc;
+  color: #012a23cc;
   font-size: 19px;
   line-height: 1.55;
   max-width: 49ch;
@@ -314,10 +332,12 @@ figure button {
   background: var(--ink);
   color: white;
   --line: #ffffff44;
-  --accent: #7acdc7;
+  /* lighter magenta: brand #c12589 is only 2.6:1 on deep teal, too faint for text */
+  --accent: #e46bb5;
+  --cyan: #e46bb5;
 }
 .dark p {
-  color: #f7f8f4;
+  color: #f9efdb;
 }
 .dark .cta {
   color: var(--ink);
@@ -330,7 +350,7 @@ figure button {
   top: 125px;
 }
 progress {
-  accent-color: #7acdc7;
+  accent-color: #c12589;
   width: 70%;
   height: 6px;
   vertical-align: middle;
@@ -377,7 +397,7 @@ dialog {
   border: 0;
 }
 dialog::backdrop {
-  background: #171a21aa;
+  background: #012a23aa;
 }
 .seen {
   animation: rise 0.65s both;
@@ -498,9 +518,6 @@ dialog::backdrop {
   .logo {
     font-size: 22px;
     gap: 5px;
-  }
-  .logo svg {
-    width: 27px;
   }
   header .cta {
     padding: 0 10px;
@@ -645,7 +662,7 @@ p {
   display: block;
   width: 100%;
   height: clamp(200px, 33vh, 380px);
-  background: radial-gradient(ellipse, #7acdc72b, transparent 69%);
+  background: radial-gradient(ellipse, #c125892b, transparent 69%);
 }
 .world > * {
   display: block;
@@ -670,13 +687,13 @@ p {
     14px "Poppins",
     sans-serif;
   height: 45px;
-  color: #f7f8f4;
+  color: #f9efdb;
 }
 .picker button:hover,
 .picker [aria-pressed="true"] {
-  border-color: #7acdc7;
-  color: #7acdc7;
-  background: #7acdc712;
+  border-color: #c12589;
+  color: #c12589;
+  background: #c1258912;
 }
 .stage.row {
   padding: 38px 18px 38px 32px;
@@ -687,7 +704,7 @@ p {
   top: 50px;
 }
 .stage[aria-pressed="true"] {
-  background: linear-gradient(90deg, #7acdc712, transparent);
+  background: linear-gradient(90deg, #c1258912, transparent);
 }
 .stage p {
   margin-top: 16px;
@@ -749,7 +766,6 @@ p {
   background: var(--cyan);
   color: var(--ink);
 }
-.logo svg,
 small:before {
   color: var(--cyan);
 }
@@ -779,7 +795,7 @@ footer button:hover {
   clip-path: inset(0 -100vmax);
 }
 .row:is(:hover, [aria-pressed="true"]):is(button) {
-  background: linear-gradient(90deg, #7acdc744, transparent);
+  background: linear-gradient(90deg, #c1258944, transparent);
 }
 .row[aria-pressed="true"] b,
 .tabs button:hover,
@@ -850,10 +866,6 @@ dialog {
 }
 small::before {
   content: none;
-}
-.logo svg {
-  color: inherit;
-  height: auto;
 }
 #top {
   grid-template-columns: 52% 44%;
@@ -1154,7 +1166,7 @@ html:has(.pageMenu[open]) {
   color: var(--ink);
 }
 .siteHeader > .menuToggle svg {
-  filter: drop-shadow(0 1px 1px #171a2155);
+  filter: drop-shadow(0 1px 1px #012a2355);
 }
 .principleTitle {
   display: flex;
@@ -1168,7 +1180,7 @@ html:has(.pageMenu[open]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #211324;
+  background: #012a23;
   color: white;
   border-bottom-left-radius: 32px;
 }
@@ -1185,17 +1197,17 @@ html:has(.pageMenu[open]) {
   background:
     radial-gradient(
       ellipse 36% 47% at 31% 15%,
-      #ffad527d,
-      #ef713c43 51%,
+      #c125897d,
+      #c1258943 51%,
       transparent 100%
     ),
-    radial-gradient(ellipse 27% 36% at 76% 21%, #ed725438, transparent);
+    radial-gradient(ellipse 27% 36% at 76% 21%, #c1258938, transparent);
   animation: driftLight 24s ease-in-out infinite alternate;
 }
 .heroShell::after {
   background: radial-gradient(
     ellipse 33% 30% at 56% 41%,
-    #ff914238,
+    #c1258938,
     transparent 99%
   );
   animation: softLight 17s ease-in-out infinite alternate;
@@ -1244,7 +1256,7 @@ html:has(.pageMenu[open]) {
 }
 .heroShell #top > div:first-child {
   padding: clamp(88px, 9vw, 140px) 0 65px;
-  text-shadow: 0 1px 14px #21132444;
+  text-shadow: 0 1px 14px #012a2344;
 }
 .heroShell #top .heroViewer {
   padding: 38px 0;
@@ -1258,7 +1270,7 @@ html:has(.pageMenu[open]) {
 .logoRail {
   position: relative;
   padding: 26px 238px 32px max(6.5%, calc((100% - 1360px) / 2));
-  background: linear-gradient(transparent, #211324);
+  background: linear-gradient(transparent, #012a23);
 }
 .railInner,
 .railLogos,
@@ -1395,8 +1407,8 @@ html:has(.pageMenu[open]) {
   pointer-events: none;
   background: linear-gradient(
     transparent 3%,
-    #21132466 34%,
-    #21132455 62%,
+    #012a2366 34%,
+    #012a2355 62%,
     transparent 100%
   );
 }
@@ -1405,7 +1417,7 @@ html:has(.pageMenu[open]) {
 }
 @media (max-width: 880px) {
   .heroShell #top:before {
-    background: linear-gradient(transparent, #21132488 21%, transparent 62%);
+    background: linear-gradient(transparent, #012a2388 21%, transparent 62%);
   }
 }
 .siteHeader > .menuToggle {

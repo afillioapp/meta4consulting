@@ -14,21 +14,11 @@ const cases = data.cases as [
   string,
   boolean?, // false: no PDF in studies/ yet
 ][];
-function Logo() {
+function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="/" className="logo">
-      <svg
-        width="46"
-        height="35"
-        viewBox="20 75 470 355"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="22"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M45 150v230M97 410V97l128 118L362 97M410 382V135L240 280h225M362 410V218" />
+    <a href="/" className={("logo " + className).trim()}>
+      <svg viewBox="0 0 308 246" aria-hidden="true">
+        <path fill="#AFED25" d="M0 42C0 18.8 18.8 0 42 0C54.5 0 66.3 5.5 74.3 15.1L154 112L233.7 15.1C241.7 5.5 253.5 0 266 0C289.2 0 308 18.8 308 42V204C308 227.2 289.2 246 266 246H42C18.8 246 0 227.2 0 204Z" />
       </svg>
       Metafour
     </a>
@@ -323,7 +313,7 @@ function HeroDust() {
                 cy={y.toFixed(1)}
                 r={radius.toFixed(2)}
                 fill={
-                  i % 4 === 0 ? "#ffca91" : i % 3 === 0 ? "#7acdc7" : "#fff"
+                  i % 4 === 0 ? "#f9efdb" : i % 3 === 0 ? "#c12589" : "#fff"
                 }
                 opacity={(
                   (0.19 + random() * 0.32) *
@@ -681,9 +671,9 @@ function App({ route = "/" }) {
           <filter id="editorial" colorInterpolationFilters="sRGB">
             <feColorMatrix type="saturate" values="0" />
             <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.0902 0.4784 0.9686" />
-              <feFuncG type="table" tableValues="0.102 0.8039 0.9725" />
-              <feFuncB type="table" tableValues="0.1294 0.7804 0.9569" />
+              <feFuncR type="table" tableValues="0.0039 0.7569 0.9765" />
+              <feFuncG type="table" tableValues="0.1647 0.1451 0.9373" />
+              <feFuncB type="table" tableValues="0.1373 0.5373 0.8588" />
             </feComponentTransfer>
           </filter>
         </svg>
@@ -691,6 +681,7 @@ function App({ route = "/" }) {
           <div className="heroShell">
             <section id="top" className="dark">
               <div>
+                <Logo className="heroLogo" />
                 <small>Technology Advisory</small>
                 <h1>
                   Better tech <br />
