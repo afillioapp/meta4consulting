@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build && mkdir -p dist/public",
+  "buildCommand": "npm run build && mkdir -p dist/public && cp logo.svg dist/public/",
   "outputDirectory": "dist/public",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }

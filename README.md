@@ -65,7 +65,7 @@ The GitHub repository is connected to Vercel:
 - Every pull request and branch push gets a preview deployment (link appears on the pull request).
 - Merging into `main` deploys to production.
 
-Vercel settings come from `vercel.json` (build command `npm run build`, every route handled by `api/index.js`) and `package.json` (`engines.node` = 24.x). No other dashboard configuration is needed besides the database.
+Vercel settings come from `vercel.json` (build command `npm run build`; Vercel requires a non-empty static folder, so `logo.svg` is copied there; every other route handled by `api/index.js`) and `package.json` (`engines.node` = 24.x). No other dashboard configuration is needed besides the database.
 
 Before public launch, verify contact details, privacy terms, retention, access controls and spam protection, and test the deployed form on several devices.
 
