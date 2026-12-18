@@ -101,13 +101,13 @@ nav {
   font-weight: 600;
   letter-spacing: -1.6px;
   gap: 6px;
-  color: inherit;
+  color: #f9efdb;
   text-decoration: none;
 }
 .logo span {
   font: inherit;
-  background: linear-gradient(#f27d45, #d9552a);
-  color: #fff;
+  background: #c12589;
+  color: #f9efdb;
   border-radius: 0.24em;
   padding: 0 0.32em 0.1em;
   line-height: 1.3;
