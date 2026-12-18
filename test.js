@@ -29,7 +29,7 @@ for (const section of ["footer"]) {
   const content = html.split("<" + section)[1].split("</" + section + ">")[0];
   assert(content.includes(path) && content.includes('stroke="currentColor"'));
 }
-assert(html.includes("mailto:info@metafouragency.com"));
+assert(html.includes("mailto:info@metafourconsulting.ca"));
 assert(
   html.includes(
     encodeURIComponent("60 Grandton Ave, Richmond Hill, Ontario, Canada"),
