@@ -1,0 +1,30 @@
+{
+  "name": "metafour",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run build && node test.js && node interaction.js && node vercel.test.js",
+    "build": "node build.js",
+    "dev": "node dev.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

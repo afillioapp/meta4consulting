@@ -1,0 +1,125 @@
+{
+  "challenges": [
+    ["Manual Processes", "Your team spends too much time on repetitive work."],
+    [
+      "Disconnected Systems",
+      "Information is scattered across multiple tools and spreadsheets."
+    ],
+    [
+      "Limited Visibility",
+      "You struggle to get accurate operational information when you need it."
+    ],
+    [
+      "Technology Decisions",
+      "You have several investment options and need to establish priorities."
+    ]
+  ],
+  "steps": [
+    ["Assess", "Review business goals, workflows and existing systems."],
+    [
+      "Identify Gaps",
+      "Identify inefficiencies, delays and operational challenges."
+    ],
+    [
+      "Compare Options",
+      "Evaluate potential technologies and process improvements."
+    ],
+    ["Check Readiness", "Assess skills, data quality and cybersecurity needs."],
+    [
+      "Estimate Returns",
+      "Compare expected benefits against implementation costs."
+    ],
+    [
+      "Build the Roadmap",
+      "Establish priorities, timelines and responsibilities."
+    ]
+  ],
+  "services": [
+    [
+      "Digital Strategy",
+      "We assess digital capabilities and help businesses prioritize technology investments.",
+      "Digital maturity assessment",
+      "ROI and cost analysis",
+      "Digital adoption roadmap"
+    ],
+    [
+      "Process Improvement",
+      "We identify inefficiencies across inventory management, purchasing and everyday business operations.",
+      "Business process maps",
+      "Prioritized improvement plan",
+      "Performance measures"
+    ],
+    [
+      "Business Systems Selection",
+      "We evaluate software solutions based on business requirements, budget and existing systems.",
+      "Business requirements",
+      "Vendor comparison",
+      "Implementation recommendations"
+    ]
+  ],
+  "cases": [
+    [
+      "protown",
+      "ProTown Development",
+      "Construction",
+      "From estimate to invoice",
+      "Metafour advised ProTown on connecting Zoho CRM, Projects and Books so teams could follow an enquiry through estimating, project delivery and billing.",
+      [
+        "Map project milestones and handoffs between teams.",
+        "Connect customer records with project workflows.",
+        "Track change orders alongside invoices and project costs."
+      ],
+      "protown.ca"
+    ],
+    [
+      "afflatus",
+      "Afflatus Development",
+      "Real estate development",
+      "Organizing property information for AI",
+      "For a boutique developer and asset manager, Metafour explored how to organize information across the property lifecycle and reduce time spent on administration.",
+      [
+        "Review how teams coordinate projects and report progress.",
+        "Explore AI tools for extracting and organizing information from documents.",
+        "Identify tasks in financial administration that could be automated."
+      ],
+      "affdev.ca"
+    ],
+    [
+      "leila-maham",
+      "Leila Maham Immigration Services",
+      "Immigration consulting",
+      "From client intake to case management",
+      "Metafour advised a regulated immigration consultancy on using Zoho to connect client intake, case coordination and office administration.",
+      [
+        "Link client records to each stage of a case.",
+        "Coordinate document requests, follow-ups and billing.",
+        "Explore automation and AI assistance for office tasks."
+      ],
+      "leilamaham.com"
+    ],
+    [
+      "leap-group",
+      "Leap Group",
+      "Professional services",
+      "Consistent workflows across teams",
+      "Metafour advised Leap Group on how its service teams could use Zoho and introduce AI into administrative and legal work.",
+      [
+        "Assess processes and systems across the group.",
+        "Identify common CRM steps to standardize and automate.",
+        "Plan AI onboarding for administrative and legal workflows."
+      ],
+      "leapgroup.ca"
+    ]
+  ],
+  "principles": [
+    ["Business First", "We start with your business objectives."],
+    ["Vendor Neutral", "We evaluate technologies against consistent criteria."],
+    ["Results Focused", "We prioritize measurable business outcomes."]
+  ],
+  "partners": [],
+  "team": [],
+  "address": "60 Grandton Ave, Richmond Hill, Ontario, Canada",
+  "email": "info@metafouragency.com",
+  "linkedin": "",
+  "calendar": ""
+}
