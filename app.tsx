@@ -12,6 +12,7 @@ const cases = data.cases as [
   string,
   string[],
   string,
+  boolean?, // false: no PDF in studies/ yet
 ][];
 function Logo() {
   return (
@@ -496,8 +497,8 @@ function Studies({ Title }) {
     <section id="case-studies">
       <Title>Case Studies</Title>
       <p>
-        Four client engagements in construction, real estate and professional
-        services.
+        Five client engagements in construction, real estate, professional
+        services and manufacturing.
       </p>
       <div className="studyList">
         {cases.map(([slug, name], i) => (
@@ -512,50 +513,108 @@ function Studies({ Title }) {
         ))}
       </div>
       <div aria-live="polite">
-        {cases.map(([slug, name, sector, title, summary, scope, domain], i) => (
-          <article
-            id={"case-" + slug}
-            key={slug}
-            hidden={selected !== i}
-            className="study"
-          >
-            <div>
-              <small>{sector}</small>
-              <h3>{title}</h3>
-              <p>{summary}</p>
-              <b>Advisory scope</b>
-              <ul>
-                {scope.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <div className="studyLinks">
+        {cases.map(
+          ([slug, name, sector, title, summary, scope, domain, pdf], i) => {
+            const link =
+              pdf === false ? "https://" + domain : "/studies/" + slug + ".pdf";
+            return (
+              <article
+                id={"case-" + slug}
+                key={slug}
+                hidden={selected !== i}
+                className="study"
+              >
+                <div>
+                  <small>{sector}</small>
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
+                  <b>Advisory scope</b>
+                  <ul>
+                    {scope.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <div className="studyLinks">
+                    {pdf !== false && (
+                      <a href={link} target="_blank" rel="noopener">
+                        View case study (PDF) ↗
+                      </a>
+                    )}
+                    <a
+                      href={"https://" + domain}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      {domain} ↗
+                    </a>
+                  </div>
+                </div>
                 <a
-                  href={"/studies/" + slug + ".pdf"}
+                  className="studyLogo"
+                  href={link}
                   target="_blank"
                   rel="noopener"
+                  aria-label={
+                    pdf === false
+                      ? "Visit " + name + " website"
+                      : "Open " + name + " case study PDF"
+                  }
                 >
-                  View case study (PDF) ↗
+                  <img
+                    src={"/studies/" + slug + ".png"}
+                    alt={name + " logo"}
+                    loading="lazy"
+                  />
                 </a>
-                <a href={"https://" + domain} target="_blank" rel="noopener">
-                  {domain} ↗
-                </a>
+              </article>
+            );
+          },
+        )}
+      </div>
+    </section>
+  );
+}
+function Innovation() {
+  const { label, title, summary, steps } = data.innovation;
+  return (
+    <div className="dark">
+      <section id="innovation" className="split">
+        <div>
+          <small>{label}</small>
+          <h2>{title}</h2>
+          <p>{summary}</p>
+        </div>
+        <div>
+          {steps.map(([name, text], i) => (
+            <div key={name} className="row">
+              <b>{String(i + 1).padStart(2, "0")}</b>
+              <div>
+                {name}
+                <p>{text}</p>
               </div>
             </div>
-            <a
-              className="studyLogo"
-              href={"/studies/" + slug + ".pdf"}
-              target="_blank"
-              rel="noopener"
-              aria-label={"Open " + name + " case study PDF"}
-            >
-              <img
-                src={"/studies/" + slug + ".png"}
-                alt={name + " logo"}
-                loading="lazy"
-              />
-            </a>
-          </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+function Ecosystem() {
+  return (
+    <section id="ecosystem">
+      <h2>Technology Ecosystem</h2>
+      <p>
+        Platforms we work with across business systems, accounting, cloud, AI
+        and collaboration.
+      </p>
+      <div className="ecosystem">
+        {data.ecosystem.map(([name, path]) => (
+          <div key={name}>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d={path} />
+            </svg>
+            {name}
+          </div>
         ))}
       </div>
     </section>
@@ -745,7 +804,13 @@ function App({ route = "/" }) {
             </section>
           </div>
         )}
-        {show("/in-practice") && <Studies Title={Title} />}
+        {show("/in-practice") && (
+          <>
+            <Studies Title={Title} />
+            <Innovation />
+            <Ecosystem />
+          </>
+        )}
         {show("/about") && (
           <section id="about" className="split">
             <div>

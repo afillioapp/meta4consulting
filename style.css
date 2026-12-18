@@ -1566,3 +1566,47 @@ html:has(.pageMenu[open]) {
     height: 78px;
   }
 }
+#innovation small,
+#innovation .row b {
+  color: var(--cyan);
+}
+#innovation small {
+  margin-bottom: 28px;
+}
+#innovation .row b {
+  flex: none;
+  width: 36px;
+}
+.ecosystem {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  margin-top: 44px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.ecosystem > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 34px 12px;
+  background: var(--paper);
+  font-size: 18px;
+  font-weight: 500;
+}
+.ecosystem svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+@media (max-width: 880px) {
+  .ecosystem {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .ecosystem {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
