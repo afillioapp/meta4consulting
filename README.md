@@ -1,15 +1,15 @@
 # Metafour website
 
-Marketing website for Metafour, a digital transformation and technology advisory firm in Ontario, Canada. Seven pages: Home, Business Challenges, Our Services, How We Work, Case Studies, About Metafour and Contact. Visitors can send an enquiry or request a consultation; requests are saved to a database.
+Marketing website for Metafour, a digital transformation and technology advisory firm in Ontario, Canada. Seven pages: Home, Business Challenges, Our Services, How We Work, Case Studies, About Metafour and Contact. Visitors can send an enquiry or request a consultation by email.
 
 ## Technology stack
 
 - React 19 + TypeScript, rendered to HTML at build time (`renderToString`) and hydrated in the browser
 - Three.js / WebGL and SVG illustrations (`art.tsx`, `scenes.ts`), CSS animation (`style.css`)
 - esbuild bundles everything into one Worker-style file, `dist/server/index.js` (pages, images and PDFs included)
-- Hosting: Vercel. `api/index.js` runs the Worker file as a Vercel Function; `vercel.json` sends every route to it
-- Database: Neon Postgres (via `neon.js`), standing in for the original Cloudflare D1 binding
-- Tests: Node's built-in test assertions and jsdom
+- Hosting: Vercel. `api/index.js` runs that file as a Vercel Function; `vercel.json` sends every route to it
+- No database: the contact and consultation forms open the visitor's email app with the enquiry addressed to the `email` in `content.json`
+- Tests: Node's built-in assertions and jsdom
 
 ## Installation
 
@@ -25,38 +25,22 @@ npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. Local development uses a temporary in-memory SQLite database (`local.js`); local enquiries disappear on restart. No database account is needed locally.
+Visit http://localhost:3000.
 
 ## Build and test
 
 ```
 npm run build   # creates dist/server/index.js
-npm test        # build + rendered HTML, form submissions, interactions, Vercel entry point
+npm test        # build + rendered HTML, interactions, Vercel entry point
 ```
 
 ## Environment configuration
 
-Copy `.env.example` to `.env` only if you need to talk to the real database from your computer. Variables:
+None. The site needs no environment variables, secrets or API keys. If any are added later, keep them in Vercel's Environment Variables settings and never commit `.env` files (`.gitignore` excludes them).
 
-| Name | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Neon Postgres connection string. Set automatically on Vercel when the Neon database is connected. |
+## Contact form
 
-Never commit `.env` files; `.gitignore` excludes them.
-
-## Database configuration
-
-Enquiries are stored in one table, `enquiries` (name, email, company, message, preferred_utc, created). The site creates the table on the first valid submission, so no migration step is needed.
-
-To connect the database on Vercel: Project → Storage → Create Database → Neon (free plan) → connect it to the project for Production and Preview. This sets `DATABASE_URL`. Redeploy afterwards.
-
-Review enquiries in the Neon console (Vercel → Storage → open in Neon → SQL Editor):
-
-```sql
-SELECT * FROM enquiries ORDER BY created DESC;
-```
-
-Times are UTC. No automatic email is sent; follow up manually to confirm availability. The calendar file offered on the contact page is a tentative 30-minute hold. Set `calendar` in `content.json` to a verified HTTPS booking page for live availability instead.
+There is no database. When a visitor clicks Send Enquiry or Request Consultation, their email app opens with a pre-filled message (name, email, company, message and, for consultations, the preferred time in their local time and UTC) addressed to `email` in `content.json`. The enquiry reaches Metafour only when the visitor sends that email. Consultation requests also offer a tentative 30-minute calendar hold file. Follow up by email to confirm availability. Set `calendar` in `content.json` to a verified HTTPS booking page for live availability instead.
 
 ## Deployment
 
@@ -65,13 +49,13 @@ The GitHub repository is connected to Vercel:
 - Every pull request and branch push gets a preview deployment (link appears on the pull request).
 - Merging into `main` deploys to production.
 
-Vercel settings come from `vercel.json` (build command `npm run build`; Vercel requires a non-empty static folder, so `logo.svg` is copied there; every other route handled by `api/index.js`) and `package.json` (`engines.node` = 24.x). No other dashboard configuration is needed besides the database.
+Vercel settings come from `vercel.json` (build command `npm run build`; Vercel requires a non-empty static folder, so `logo.svg` is copied there; every other route is handled by `api/index.js`) and `package.json` (`engines.node` = 24.x). No dashboard configuration is needed.
 
-Before public launch, verify contact details, privacy terms, retention, access controls and spam protection, and test the deployed form on several devices.
+Before public launch, verify contact details and privacy terms, and test the form on several devices.
 
 ### Cloudflare (original platform, still supported)
 
-The build output is unchanged, so the site can still run on Cloudflare: create a D1 database, configure a Worker with `main` set to `dist/server/index.js`, a current compatibility date and a `d1_databases` entry binding `DB` to that database, then deploy with Wrangler. For ChatGPT Sites, deploy `tar -czf site.tar.gz .openai dist/server` and keep the project ID in `.openai/hosting.json`.
+`worker.js` still contains the original database-backed `/contact` endpoint, used only on Cloudflare (the Vercel entry point rejects POST requests and the form no longer calls it). To run on Cloudflare: create a D1 database, configure a Worker with `main` set to `dist/server/index.js`, a current compatibility date and a `d1_databases` entry binding `DB` to that database, then deploy with Wrangler. For ChatGPT Sites, deploy `tar -czf site.tar.gz .openai dist/server` and keep the project ID in `.openai/hosting.json`.
 
 ## Updating website content
 

@@ -54,25 +54,39 @@ function Contact({ Title }) {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault();
-    const form = e.currentTarget,
-      values = Array.from(new FormData(form).values());
-    const time = book ? new Date(String(values.pop())) : null;
+    const values = Array.from(new FormData(e.currentTarget).values()).map(
+      String,
+    );
+    const time = book ? new Date(values.pop()) : null;
     if (time && !(+time > Date.now())) return S("Choose a future time.");
     I("");
-    S("Sending…");
+    // No database on this host: the enquiry is sent from the visitor's own email app.
+    const [name, email, company, message] = values;
+    const lines = ["Name: " + name, "Email: " + email, "Company: " + company];
+    if (time)
+      lines.push(
+        "Preferred consultation time: " +
+          time.toLocaleString() +
+          " (UTC " +
+          time.toISOString() +
+          ")",
+      );
     try {
-      const res = await fetch("/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify([...values, time?.toISOString() || ""]),
-      });
-      if (!(await res.json()).saved) throw Error();
+      location.href =
+        "mailto:" +
+        data.email +
+        "?subject=" +
+        encodeURIComponent(
+          (book ? "Consultation request – " : "Website enquiry – ") + company,
+        ) +
+        "&body=" +
+        encodeURIComponent([...lines, "", message].join("\n"));
       S(
         book
-          ? "Request received. Your time is pending confirmation."
-          : "Thank you. Your enquiry has been received.",
+          ? "Your email app has opened with your request. Press Send to deliver it. Your time is pending confirmation."
+          : "Your email app has opened with your enquiry. Press Send to deliver it.",
       );
       if (time) {
         const stamp = (d: Date) =>
@@ -98,9 +112,8 @@ function Contact({ Title }) {
             ),
         );
       }
-      form.reset();
     } catch {
-      S("Unable to save. Check your entries and try again.");
+      S("Unable to open your email app. Please email " + data.email + ".");
     }
   }
   return (
@@ -138,7 +151,7 @@ function Contact({ Title }) {
               Subject to confirmation by Metafour.
             </label>
           )}
-          <button className="cta" disabled={status === "Sending…"}>
+          <button className="cta">
             {book ? "Request Consultation" : "Send Enquiry"} <span>↗</span>
           </button>
           <p role="status">{status}</p>
@@ -180,10 +193,11 @@ function Footer() {
       <dialog ref={dialog}>
         <h3>Privacy policy</h3>
         <p>
-          We store the contact details, message and preferred time you submit in
-          our website database to respond to your enquiry and arrange
-          consultations. Please leave out confidential business information. To
-          request access, correction or deletion, use the enquiry form.
+          The enquiry form opens your own email app; we receive your contact
+          details, message and preferred time only when you send that email, and
+          use them to respond to your enquiry and arrange consultations. Please
+          leave out confidential business information. To request access,
+          correction or deletion, email us.
         </p>
         <button onClick={() => dialog.current?.close()}>Close ×</button>
       </dialog>
