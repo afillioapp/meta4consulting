@@ -14,23 +14,10 @@ const cases = data.cases as [
   string,
   boolean?, // false: no PDF in studies/ yet
 ][];
-function Logo() {
+function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="/" className="logo">
-      <svg
-        width="46"
-        height="35"
-        viewBox="20 75 470 355"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="22"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M45 150v230M97 410V97l128 118L362 97M410 382V135L240 280h225M362 410V218" />
-      </svg>
-      Metafour
+    <a href="/" className={("logo " + className).trim()}>
+      meta<span>four</span>
     </a>
   );
 }
@@ -691,6 +678,7 @@ function App({ route = "/" }) {
           <div className="heroShell">
             <section id="top" className="dark">
               <div>
+                <Logo className="heroLogo" />
                 <small>Technology Advisory</small>
                 <h1>
                   Better tech <br />

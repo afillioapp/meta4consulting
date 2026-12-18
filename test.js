@@ -22,12 +22,9 @@ assert.equal((await send(...fields, "", "2099-01-01T10:00:00Z")).status, 200);
 assert.equal((await send(...fields, "", "2000-01-01")).status, 400);
 assert.equal((await send(...fields, "", "")).status, 400);
 assert.equal(local.prepare("SELECT count(*) n FROM enquiries").get().n, 2);
-const { readFileSync } = await import("node:fs");
-const logo = readFileSync("logo.svg", "utf8");
-const path = logo.match(/<path d="([^"]+)"/)[1];
-for (const section of ["footer"]) {
-  const content = html.split("<" + section)[1].split("</" + section + ">")[0];
-  assert(content.includes(path) && content.includes('stroke="currentColor"'));
+for (const [where, cls] of [["footer", "logo"], ['section id="top"', "logo heroLogo"]]) {
+  const content = html.split("<" + where)[1];
+  assert(content.includes('class="' + cls + '"') && content.includes("meta<span>four</span>"));
 }
 assert(html.includes("mailto:info@metafourconsulting.ca"));
 assert(
