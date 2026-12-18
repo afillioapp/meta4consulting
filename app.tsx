@@ -17,7 +17,10 @@ const cases = data.cases as [
 function Logo({ className = "" }: { className?: string }) {
   return (
     <a href="/" className={("logo " + className).trim()}>
-      meta<span>four</span>
+      <svg viewBox="0 0 308 246" aria-hidden="true">
+        <path fill="#AFED25" d="M0 42C0 18.8 18.8 0 42 0C54.5 0 66.3 5.5 74.3 15.1L154 112L233.7 15.1C241.7 5.5 253.5 0 266 0C289.2 0 308 18.8 308 42V204C308 227.2 289.2 246 266 246H42C18.8 246 0 227.2 0 204Z" />
+      </svg>
+      Metafour
     </a>
   );
 }
