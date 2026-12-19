@@ -104,18 +104,23 @@ for (const top of [620, -50, 620]) {
   await wait();
   assert.equal(toggle.dataset.hero, String(top > 0));
 }
-const buttons = doc.querySelectorAll(".studyList button");
+const buttons = [...doc.querySelectorAll(".studyList button")];
 assert.equal(buttons.length, 5);
+assert.equal(buttons[0].getAttribute("aria-expanded"), "true");
+buttons[0].click(); // an open case study closes again
+await wait();
+assert.equal(doc.querySelectorAll(".study:not([hidden])").length, 0);
 for (const button of buttons) {
   button.click();
   await wait();
   const active = doc.querySelectorAll(".study:not([hidden])");
   assert.equal(active.length, 1);
   assert.equal(active[0].id, button.getAttribute("aria-controls"));
+  assert.equal(button.getAttribute("aria-expanded"), "true");
   const logo = active[0].querySelector(".studyLogo img");
   const slug = active[0].id.slice("case-".length);
   assert.equal(new URL(logo.src).pathname, "/studies/" + slug + ".png");
-  assert.equal(logo.alt, button.textContent + " logo");
+  assert.equal(logo.alt, button.querySelector("strong").textContent + " logo");
   const image = await worker.fetch(new Request(logo.src), {});
   assert.equal(image.headers.get("content-type"), "image/png");
   assert.deepEqual(

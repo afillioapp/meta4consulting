@@ -111,11 +111,17 @@ function Contact({ Title }) {
     <div className="dark" id="booking">
       <section className="split" id="contact">
         <div>
+          <small>Contact</small>
           <Title>Let’s Talk</Title>
           <p>
             Tell us about your business priorities and the decisions you are
             facing.
           </p>
+          <a className="contactEmail" href={"mailto:" + data.email}>
+            {data.email}
+          </a>
+          <small>Office</small>
+          <address className="contactOffice">{data.address}</address>
           {book ? <a href="#contact">Send a general enquiry ↗</a> : <Book />}
         </div>
         <form onSubmit={submit}>
@@ -128,12 +134,24 @@ function Contact({ Title }) {
                 required
                 maxLength={160}
                 autoComplete={["name", "email", "organization"][i]}
+                placeholder={
+                  [
+                    "Enter your full name",
+                    "Enter your business email",
+                    "Enter your company name",
+                  ][i]
+                }
               />
             </label>
           ))}
           <label>
             Message{book ? " (optional)" : ""}
-            <textarea name="message" maxLength={3000} required={!book} />
+            <textarea
+              name="message"
+              maxLength={3000}
+              required={!book}
+              placeholder="Tell us about your project"
+            />
           </label>
           {book && (
             <label>
@@ -313,7 +331,7 @@ function HeroDust() {
                 cy={y.toFixed(1)}
                 r={radius.toFixed(2)}
                 fill={
-                  i % 4 === 0 ? "#f9efdb" : i % 3 === 0 ? "#afed25" : "#fff"
+                  i % 4 === 0 ? "#2e7a68" : i % 3 === 0 ? "#afed25" : "#012a23"
                 }
                 opacity={(
                   (0.19 + random() * 0.32) *
@@ -331,7 +349,7 @@ function HeroViewer() {
   const [selected, select] = useState(0);
   return (
     <div
-      className="heroViewer dark"
+      className="heroViewer"
       role="group"
       aria-label="Explore our services"
     >
@@ -485,78 +503,77 @@ function Studies({ Title }) {
   const [selected, select] = useState(0);
   return (
     <section id="case-studies">
+      <small>In Practice</small>
       <Title>Case Studies</Title>
       <p>
         Five client engagements in construction, real estate, professional
         services and manufacturing.
       </p>
       <div className="studyList">
-        {cases.map(([slug, name], i) => (
-          <button
-            key={slug}
-            aria-pressed={selected === i}
-            aria-controls={"case-" + slug}
-            onClick={() => select(i)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
         {cases.map(
           ([slug, name, sector, title, summary, scope, domain, pdf], i) => {
             const link =
               pdf === false ? "https://" + domain : "/studies/" + slug + ".pdf";
+            const open = selected === i;
             return (
-              <article
-                id={"case-" + slug}
-                key={slug}
-                hidden={selected !== i}
-                className="study"
-              >
-                <div>
-                  <small>{sector}</small>
-                  <h3>{title}</h3>
-                  <p>{summary}</p>
-                  <b>Advisory scope</b>
-                  <ul>
-                    {scope.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  <div className="studyLinks">
-                    {pdf !== false && (
-                      <a href={link} target="_blank" rel="noopener">
-                        View case study (PDF) ↗
+              <div key={slug} className="studyItem">
+                <h3>
+                  <button
+                    aria-expanded={open}
+                    aria-controls={"case-" + slug}
+                    onClick={() => select(open ? -1 : i)}
+                  >
+                    <small>{sector}</small>
+                    <span className="studyName">
+                      <strong>{name}</strong>
+                      {title}
+                    </span>
+                    <i aria-hidden="true">{open ? "−" : "+"}</i>
+                  </button>
+                </h3>
+                <article id={"case-" + slug} hidden={!open} className="study">
+                  <div>
+                    <p>{summary}</p>
+                    <b>Advisory scope</b>
+                    <ul>
+                      {scope.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <div className="studyLinks">
+                      {pdf !== false && (
+                        <a href={link} target="_blank" rel="noopener">
+                          View case study (PDF) ↗
+                        </a>
+                      )}
+                      <a
+                        href={"https://" + domain}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        {domain} ↗
                       </a>
-                    )}
-                    <a
-                      href={"https://" + domain}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      {domain} ↗
-                    </a>
+                    </div>
                   </div>
-                </div>
-                <a
-                  className="studyLogo"
-                  href={link}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={
-                    pdf === false
-                      ? "Visit " + name + " website"
-                      : "Open " + name + " case study PDF"
-                  }
-                >
-                  <img
-                    src={"/studies/" + slug + ".png"}
-                    alt={name + " logo"}
-                    loading="lazy"
-                  />
-                </a>
-              </article>
+                  <a
+                    className="studyLogo"
+                    href={link}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={
+                      pdf === false
+                        ? "Visit " + name + " website"
+                        : "Open " + name + " case study PDF"
+                    }
+                  >
+                    <img
+                      src={"/studies/" + slug + ".png"}
+                      alt={name + " logo"}
+                      loading="lazy"
+                    />
+                  </a>
+                </article>
+              </div>
             );
           },
         )}
@@ -592,6 +609,7 @@ function Innovation() {
 function Ecosystem() {
   return (
     <section id="ecosystem">
+      <small>Technology</small>
       <h2>Technology Ecosystem</h2>
       <p>
         Platforms we work with across business systems, accounting, cloud, AI
@@ -661,7 +679,7 @@ function App({ route = "/" }) {
   return (
     <>
       <Navigation route={route} />
-      <main className={(route === "/" ? "home" : "dedicated") + " dark"}>
+      <main className={route === "/" ? "home" : "dedicated"}>
         <svg
           width="0"
           height="0"
@@ -679,7 +697,7 @@ function App({ route = "/" }) {
         </svg>
         {show("/") && (
           <div className="heroShell">
-            <section id="top" className="dark">
+            <section id="top">
               <div>
                 <Logo className="heroLogo" />
                 <small>Technology Advisory</small>
@@ -700,6 +718,7 @@ function App({ route = "/" }) {
         {show("/challenges") && (
           <section id="challenges" className="split">
             <div>
+              <small>Challenges</small>
               <Title>Sound familiar?</Title>
               <Diagram mode={challenge} />
             </div>
@@ -726,35 +745,35 @@ function App({ route = "/" }) {
         )}
         {show("/services") && (
           <section id="services">
+            <small>Services</small>
             <Title>Our Services</Title>
             <p>
               Three areas of expertise supporting better business and technology
               decisions.
             </p>
-            <img
-              loading="lazy"
-              className="panorama"
-              src="/factory"
-              alt="Technician working on an automated production line"
-            />{" "}
-            {services.map(([name, desc, ...items], i) => (
-              <article className="service" key={name}>
-                <div>
-                  <small>Service 0{i + 1}</small>
+            <div className="serviceGrid">
+              {services.map(([name, desc, ...items], i) => (
+                <article className="service" key={name}>
+                  {i === 0 && (
+                    <img
+                      loading="lazy"
+                      src="/factory"
+                      alt="Technician working on an automated production line"
+                    />
+                  )}
                   <h3>{name}</h3>
                   <p>{desc}</p>
-                </div>
-                <Diagram mode={4 + i} />
-                <div>
-                  <b>What you receive</b>
-                  {items.map((x) => (
-                    <div className="item" key={x}>
-                      ✓　{x}
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ))}
+                  <b className="serviceNumber" aria-hidden="true">
+                    0{i + 1}
+                  </b>
+                  <ul aria-label="What you receive">
+                    {items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
             <a className="studyIndex" href="/in-practice">
               Explore client case studies ↗
             </a>
@@ -763,13 +782,17 @@ function App({ route = "/" }) {
         {show("/how-we-work") && (
           <div className="method">
             <section id="approach" className="split">
-              <div className="sticky dark">
+              <div className="sticky">
+                <small>Process</small>
                 <Title>How We Work</Title>
                 <p>
                   A structured approach to understanding your business and
                   planning your next investment.
                 </p>
-                <Viewer stage={stage} choose={choose} />
+                <div className="viewerCard">
+                  <Viewer stage={stage} choose={choose} />
+                </div>
+                <Book />
               </div>
               <div>
                 {steps.map(([name, desc], i) => (
@@ -779,7 +802,7 @@ function App({ route = "/" }) {
                     aria-pressed={i === stage}
                     onClick={() => choose(i)}
                   >
-                    <b>0{i + 1}</b>
+                    <b>//0{i + 1}</b>
                     <div>
                       {name}
                       <p>{desc}</p>
@@ -805,6 +828,7 @@ function App({ route = "/" }) {
         {show("/about") && (
           <section id="about" className="split">
             <div>
+              <small>About Us</small>
               <Title>Who We Are</Title>
               <p>
                 Metafour is an Ontario-based digital advisory firm helping small
@@ -829,12 +853,14 @@ function App({ route = "/" }) {
                 </div>
               ))}
             </div>
-            <img
-              loading="lazy"
-              className="panorama city"
-              src="/toronto"
-              alt="Toronto skyline and Lake Ontario at sunset"
-            />{" "}
+            <div className="pixelPhoto">
+              <img
+                loading="lazy"
+                className="panorama city"
+                src="/toronto"
+                alt="Toronto skyline and Lake Ontario at sunset"
+              />
+            </div>
             {data.team.map((t: any) => (
               <article key={t.name}>
                 <img width="160" src={t.photo} alt={t.name} />
